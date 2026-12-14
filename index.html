@@ -3,8 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Abbozle</title>
-  <meta name="description" content="Little apps I build so I don't have to pay for subscriptions.">
+  <title>Abbozle: Free Little Apps &amp; Games, No Subscriptions</title>
+  <meta name="description" content="Free browser apps and games, built so you don't have to pay for subscriptions: an unlimited five-letter word game and a daily Word of the Day.">
+  <link rel="canonical" href="https://abby711.github.io/abbozle/">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Abbozle">
+  <meta property="og:title" content="Abbozle: Free Little Apps &amp; Games">
+  <meta property="og:description" content="Free browser apps and games, built so I don't have to pay for subscriptions.">
+  <meta property="og:url" content="https://abby711.github.io/abbozle/">
+  <meta property="og:image" content="https://abby711.github.io/abbozle/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Abbozle: free little apps and games">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Abbozle: Free Little Apps &amp; Games">
+  <meta name="twitter:description" content="Free browser apps and games, built so I don't have to pay for subscriptions.">
+  <meta name="twitter:image" content="https://abby711.github.io/abbozle/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Abbozle",
+    "url": "https://abby711.github.io/abbozle/",
+    "description": "Free browser apps and games, built so you don't have to pay for subscriptions.",
+    "author": { "@type": "Person", "name": "abby711", "url": "https://github.com/abby711" }
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a1a1b'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -169,6 +196,50 @@
     .card-desc { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); flex: 1; }
     .card-cta { font-size: 15px; font-weight: 700; color: var(--green); }
 
+    .wotd {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 36px;
+      padding: 24px 24px 22px;
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--yellow);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--card-shadow);
+      color: inherit;
+      text-decoration: none;
+      transition: transform 150ms ease, border-color 150ms ease;
+    }
+    .wotd[hidden] { display: none; }
+    .wotd:hover { transform: translateY(-2px); }
+    .wotd:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    .wotd-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .wotd-word {
+      font-family: var(--font-title);
+      font-size: clamp(34px, 9vw, 52px);
+      line-height: 1.05;
+      overflow-wrap: anywhere;
+    }
+    .wotd-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 16px; }
+    .wotd-pos {
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--text) 7%, transparent);
+      font-size: 13px;
+      font-style: italic;
+      color: var(--muted);
+    }
+    .wotd-def { margin-top: 4px; font-size: 19px; line-height: 1.45; }
+    .wotd-cta { margin-top: 6px; font-size: 15px; font-weight: 700; color: var(--green); }
+    .card-icon .aa { font-family: var(--font-title); font-size: 26px; font-weight: 700; color: var(--yellow); }
+
     .card.soon {
       border-style: dashed;
       box-shadow: none;
@@ -207,6 +278,14 @@
   </header>
 
   <main class="wrap">
+    <a class="wotd" id="wotd" href="word-of-the-day/" hidden>
+      <span class="wotd-label">Word of the day · <span id="wotd-date"></span></span>
+      <span class="wotd-word" id="wotd-word"></span>
+      <span class="wotd-meta"><span id="wotd-say"></span><span class="wotd-pos" id="wotd-pos"></span></span>
+      <span class="wotd-def" id="wotd-def"></span>
+      <span class="wotd-cta">See how to say it, an example and the story behind it →</span>
+    </a>
+
     <p class="section-label">Apps</p>
     <div class="grid" id="apps"></div>
   </main>
@@ -216,6 +295,7 @@
     <a href="https://github.com/abby711/abbozle">Source on GitHub</a>
   </footer>
 
+  <script src="word-of-the-day/words.js"></script>
   <script>
     /*
      * ➕ To add a new app:
@@ -229,8 +309,28 @@
         tag: 'Game',
         description: 'Unlimited five-letter word puzzles. Six tries, no daily limit, hard mode and stats included.',
         icon: '<div class="mini-tiles"><i class="x"></i><i class="y"></i><i class="x"></i><i class="g"></i><i class="g"></i><i class="g"></i></div>'
+      },
+      {
+        name: 'Word of the Day',
+        path: 'word-of-the-day/',
+        tag: 'Daily',
+        description: 'A delightful new word every day, with how to say it, what it means, an example and the story behind it.',
+        icon: '<span class="aa">Aa</span>'
       }
     ];
+
+    // Today's word, from the Word of the Day app's list.
+    if (window.WOTD) {
+      var now = new Date();
+      var w = window.WOTD.forDate(now);
+      document.getElementById('wotd-date').textContent =
+        new Intl.DateTimeFormat(undefined, { month: 'long', day: 'numeric' }).format(now);
+      document.getElementById('wotd-word').textContent = w.word;
+      document.getElementById('wotd-say').textContent = w.say;
+      document.getElementById('wotd-pos').textContent = w.pos;
+      document.getElementById('wotd-def').textContent = w.def;
+      document.getElementById('wotd').hidden = false;
+    }
 
     // Logo tiles: A B B O Z L E
     var colors = ['g', 'y', 'x', 'g', 'y', 'x', 'g'];

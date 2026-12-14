@@ -6,7 +6,16 @@ Little apps I build so I don't have to pay for subscriptions.
 
 | App | What it is | Link |
 | --- | --- | --- |
-| Words | Unlimited five-letter word puzzles: six tries, hard mode, dark and high-contrast themes, stats and streaks, shareable results | [Play](https://abby711.github.io/abbozle/words/) |
+| Words | Free unlimited five-letter word game: six tries per word, no daily limit, hard mode, dark and high-contrast themes, stats and streaks, shareable results | [Play](https://abby711.github.io/abbozle/words/) |
+| Word of the Day | A hand-picked word every day (366 of them): pronunciation with audio, meaning, example, origin story, past days, sharing | [Open](https://abby711.github.io/abbozle/word-of-the-day/) |
+
+### How Word of the Day works
+
+- The 366 words live in `word-of-the-day/words.js`, all written for Abbozle. The list order is the daily order, starting from 1 January 2026, so everyone sees the same word on the same date (it changes at midnight in your own time zone).
+- Two free public APIs add extras when they're reachable; the page works fine without them:
+  - [Free Dictionary API](https://dictionaryapi.dev/) (no key): IPA and recorded pronunciation audio. If there's no recording, the browser's built-in voice reads the word.
+  - [wordoftheday.freeapi.me](https://wordoftheday.freeapi.me/) (unofficial, no key): Merriam-Webster's pick for today, shown as a small "Also today" box linking to their site.
+- To swap a word, edit its line in `words.js`.
 
 ## How this repo is organized
 
@@ -16,11 +25,16 @@ Every app lives in its own folder and is plain HTML, CSS and JavaScript. There's
 abbozle/
 ├── index.html        ← home page that lists every app
 ├── README.md
-└── words/            ← one folder per app
+├── words/            ← one folder per app
+│   ├── index.html
+│   ├── style.css
+│   ├── game.js
+│   └── words.js
+└── word-of-the-day/
     ├── index.html
     ├── style.css
-    ├── game.js
-    └── words.js
+    ├── app.js
+    └── words.js      ← the 366 daily words
 ```
 
 ## Adding a new app
@@ -30,7 +44,9 @@ abbozle/
    ```js
    { name: 'Notes', path: 'notes/', tag: 'Tool', description: 'What it does.', icon: '📝' }
    ```
-3. Add a row to the table above, commit and push. It's live at `https://abby711.github.io/abbozle/notes/` a minute later.
+3. Give the new page its own search details: copy the `<title>`, `description`, `canonical` and `og:` tags from `words/index.html` and change the text and URLs.
+4. Add the new URL to `sitemap.xml`.
+5. Add a row to the table above, commit and push. It's live at `https://abby711.github.io/abbozle/notes/` a minute later.
 
 ## Running locally
 
@@ -49,5 +65,5 @@ python3 -m http.server 8000
 
 ## Credits
 
-- Words: word lists from the [`wordle-words`](https://www.npmjs.com/package/wordle-words) package (MIT, © 2022 Michael Chan).
+- Words: word lists from the [`wordle-words`](https://www.npmjs.com/package/wordle-words) package (MIT, © 2022 Michael Chan). See `words/LICENSE-wordlist.txt`.
 - Everything else: built by [abby711](https://github.com/abby711).
