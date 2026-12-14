@@ -12,7 +12,7 @@
   /* Pure game logic (also exported for tests in Node)                   */
   /* ------------------------------------------------------------------ */
 
-  // Colors a guess the same way the NYT game does, including repeated letters:
+  // Colors a guess, handling repeated letters correctly:
   // greens are claimed first, then yellows from whatever letters remain.
   function score(guess, answer) {
     var result = new Array(WORD_LEN).fill('absent');

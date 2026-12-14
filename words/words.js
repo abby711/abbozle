@@ -1,6 +1,6 @@
-// Abbozle · Wordle word lists
-// Source: "wordle-words" npm package (MIT, Michael Chan), the original Wordle lists.
-// A few words NYT later removed from answers are kept as valid guesses only.
+// Abbozle Words: word lists
+// Source: the "wordle-words" npm package (MIT, © 2022 Michael Chan). See LICENSE-wordlist.txt.
+// A handful of words are kept as valid guesses but never chosen as answers.
 // Words are stored as one string of 5-letter chunks to keep the file small.
 (function () {
   const chunk = (s) => s.match(/.{5}/g);
