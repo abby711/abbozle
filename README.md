@@ -9,6 +9,14 @@ Little apps I build so I don't have to pay for subscriptions.
 | Words | Free unlimited five-letter word game: six tries per word, no daily limit, hard mode, dark and high-contrast themes, stats and streaks, shareable results | [Play](https://abby711.github.io/abbozle/words/) |
 | Word of the Day | A hand-picked word every day (366 of them): pronunciation with audio, meaning, example, origin story, past days, sharing | [Open](https://abby711.github.io/abbozle/word-of-the-day/) |
 
+**Bigger projects in their own repos**
+
+| Project | What it is | Link |
+| --- | --- | --- |
+| Inside the Canvas | Interactive explainers on how design tools work: curves, strokes, fill rules, booleans, pixels, auto-layout, snapping, blend modes | [Read](https://abby711.github.io/inside-the-canvas/) · [repo](https://github.com/abby711/inside-the-canvas) |
+| Cutout | Background remover that runs on your device (transformers.js + WebGPU) | [Open](https://abby711.github.io/cutout/) · [repo](https://github.com/abby711/cutout) |
+| Earshot | Speech-to-text with Whisper in the browser, with timestamps and SRT/VTT export | [Open](https://abby711.github.io/earshot/) · [repo](https://github.com/abby711/earshot) |
+
 ### How Word of the Day works
 
 - The 366 words live in `word-of-the-day/words.js`, all written for Abbozle. The list order is the daily order, starting from 1 January 2026, so everyone sees the same word on the same date (it changes at midnight in your own time zone).
